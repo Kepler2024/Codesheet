@@ -299,7 +299,14 @@ const [first, second, ...rest] = nums;
 console.log(first, second, rest); // => 1 2 [ 3, 4 ]
 
 // includes 和 indexOf 均为 O(n)；如需快速查找应使用 Set
-console.log(nums.includes(3), nums.indexOf(3)); // => true 2
+// 值不存在时，indexOf 与 lastIndexOf 返回 -1
+console.log(nums.includes(3), nums.indexOf(3), nums.indexOf(9)); // => true 2 -1
+console.log([3, 1, 4, 1].lastIndexOf(1)); // => 3
+// findIndex 与 findLastIndex 按条件查找
+console.log(nums.findIndex((x) => x % 2 === 0), nums.findLastIndex((x) => x % 2 === 0)); // => 1 3
+// 注意：indexOf 用 === 比较，因此永远找不到 NaN；includes 则可以
+console.log([NaN].indexOf(NaN), [NaN].includes(NaN)); // => -1 true
+// 没有内置的二分查找：需自己手写常见的 lo/hi 循环
 
 // map、filter 和 reduce 均返回新值
 console.log(nums.map((x) => x * 2)); // => [ 2, 4, 6, 8 ]
@@ -434,7 +441,10 @@ console.log("apple" < "banana", "a" === "a"); // => true true
 // JavaScript 字符串没有内置 reverse：先展开为数组翻转后再拼接
 console.log([..."hello"].reverse().join("")); // => olleh
 
-console.log("hello".includes("ell"), "hello".indexOf("l")); // => true 2
+// 找不到时 indexOf 与 lastIndexOf 返回 -1；indexOf(x, from) 从 from 位置开始查找
+console.log("hello".includes("ell"), "hello".indexOf("l"), "hello".lastIndexOf("l"), "hello".indexOf("z")); // => true 2 3 -1
+// search 接收正则表达式，返回第一个匹配的索引
+console.log("ab12".search(/\d/)); // => 2
 console.log("Hi".toLowerCase(), "ab".repeat(3), "  x ".trim()); // => hi ababab x
 console.log(/^\d+$/.test("123"), /[a-z]/i.test("Q")); // => true true
 ```

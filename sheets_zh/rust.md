@@ -390,6 +390,16 @@ println!("{:?} {:?} {:?}", &nums[1..3], &nums[..2], &nums[2..]); // => [2, 3] [1
 
 // contains 和 position 均为 O(n)；快速查找请使用 HashSet
 println!("{} {:?}", nums.contains(&3), nums.iter().position(|&x| x == 3)); // => true Some(2)
+
+// position 按条件查找，没有匹配时返回 None；rposition 从末尾开始查找
+let dup = [3, 1, 4, 1];
+println!("{:?} {:?}", dup.iter().rposition(|&x| x == 1), dup.iter().position(|&x| x > 9)); // => Some(3) None
+
+// 对于「已排序」的切片，binary_search 找到时返回 Ok(索引)，否则返回 Err(插入位置)
+let sorted = [1, 3, 3, 5];
+println!("{:?} {:?}", sorted.binary_search(&5), sorted.binary_search(&4)); // => Ok(3) Err(3)
+// partition_point 返回条件首次变为 false 的索引（相当于 Python 的 bisect_left）
+println!("{}", sorted.partition_point(|&x| x < 3)); // => 1
 println!("{} {:?}", nums.iter().sum::<i32>(), nums.iter().max()); // => 10 Some(4)
 
 // map 和 filter 是迭代器适配器；通过 collect 聚合生成新集合
@@ -550,7 +560,10 @@ println!("{label}"); // => 1-2
 
 let s = "hello";
 let reversed: String = s.chars().rev().collect();
-println!("{} {} {:?}", reversed, s.contains("ell"), s.find('l')); // => olleh true Some(2)
+println!("{} {}", reversed, s.contains("ell")); // => olleh true
+
+// find 与 rfind 以 Option<usize> 返回字节索引；参数可以是 char、&str 或闭包
+println!("{:?} {:?} {:?}", s.find("l"), s.rfind('l'), s.find(|c: char| c.is_ascii_digit())); // => Some(2) Some(3) None
 println!("{} {}", s.to_uppercase(), 'x'.is_alphabetic()); // => HELLO true
 ```
 

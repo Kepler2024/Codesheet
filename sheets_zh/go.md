@@ -361,8 +361,9 @@ fmt.Println(arr) // => [1 7 2 3 4]
 arr = slices.Delete(arr, 0, 1)
 fmt.Println(arr) // => [7 2 3 4]
 
-// 线性查找与最值
-fmt.Println(slices.Contains(arr, 3), slices.Index(arr, 3), slices.Max(arr)) // => true 2 7
+// 线性查找：值不存在时 Index 返回 -1；IndexFunc 按条件查找
+fmt.Println(slices.Contains(arr, 3), slices.Index(arr, 3), slices.Index(arr, 9)) // => true 2 -1
+fmt.Println(slices.IndexFunc(arr, func(x int) bool { return x%2 == 0 }), slices.Max(arr)) // => 1 7
 ```
 
 ```go
@@ -442,6 +443,11 @@ fmt.Println(pairs) // => [[2 1] [3 2] [1 3]]
 // 旧版本代码常使用 sort.Slice，比较函数传入两个索引并返回 bool（表示小于）
 sort.Slice(pairs, func(i, j int) bool { return pairs[i][0] < pairs[j][0] })
 fmt.Println(pairs) // => [[1 3] [2 1] [3 2]]
+
+// 对于「已排序」的切片，BinarySearch 返回首个满足 s[i] >= x 的索引，以及 x 是否存在
+asc := []int{1, 3, 3, 5}
+fmt.Println(slices.BinarySearch(asc, 3)) // => 1 true
+fmt.Println(slices.BinarySearch(asc, 4)) // => 3 false
 ```
 
 ```go
@@ -543,7 +549,10 @@ fmt.Println(strings.Join(words, "-")) // => the-quick-brown-fox
 // 使用普通比较运算符直接按字典序比较字符串
 fmt.Println("apple" < "banana", "go" == "go") // => true true
 
-fmt.Println(strings.Contains("hello", "ell"), strings.Index("hello", "l")) // => true 2
+// 子串不存在时，Index 与 LastIndex 返回 -1
+fmt.Println(strings.Contains("hello", "ell"), strings.Index("hello", "l"), strings.LastIndex("hello", "l"), strings.Index("hello", "z")) // => true 2 3 -1
+// 注意：索引按字节计算，占两个字节的 é 会让索引后移
+fmt.Println(strings.Index("héllo", "l")) // => 3
 fmt.Println(strings.ToUpper("go"), strings.Repeat("ab", 3)) // => GO ababab
 fmt.Println(unicode.IsDigit('7'), unicode.IsLetter('x')) // => true true
 ```

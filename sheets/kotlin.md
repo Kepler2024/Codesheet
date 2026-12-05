@@ -332,6 +332,14 @@ println("$first $second") // => 1 2
 // in (contains) and indexOf are O(n); use a Set for fast lookups
 println("${3 in nums} ${nums.indexOf(3)} ${nums.sum()} ${nums.max()}") // => true 2 10 4
 
+// indexOf and lastIndexOf return -1 when missing; indexOfFirst and indexOfLast take a condition
+val dup = listOf(3, 1, 4, 1)
+println("${dup.indexOf(1)} ${dup.lastIndexOf(1)} ${dup.indexOf(9)} ${dup.indexOfFirst { it > 3 }}") // => 1 3 -1 2
+
+// On a SORTED list, binarySearch returns the index if found, else -(insertion point) - 1
+val sorted = listOf(1, 3, 3, 5)
+println("${sorted.binarySearch(5)} ${sorted.binarySearch(4)}") // => 3 -4
+
 // map and filter return new lists
 println(nums.map { it * 2 }) // => [2, 4, 6, 8]
 println(nums.filter { it % 2 == 0 }) // => [2, 4]
@@ -492,7 +500,11 @@ println(words.joinToString("-")) // => the-quick-brown-fox
 // == compares contents; < and > compare lexicographically
 println("${"apple" < "banana"} ${"a" == "a"}") // => true true
 
-println("${"hello".reversed()} ${"hello".contains("ell")} ${"hello".indexOf('l')}") // => olleh true 2
+println("${"hello".reversed()} ${"hello".contains("ell")}") // => olleh true
+
+// indexOf and lastIndexOf take a char or a string and return -1 when it's missing;
+// indexOf(x, startIndex) starts the search there
+println("${"hello".indexOf('l')} ${"hello".lastIndexOf("l")} ${"hello".indexOf('l', 3)} ${"hello".indexOf("z")}") // => 2 3 3 -1
 println("${'7'.isDigit()} ${'x'.isLetter()} ${"Hi".lowercase()} ${"ab".repeat(2)}") // => true true hi abab
 ```
 

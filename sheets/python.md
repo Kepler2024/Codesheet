@@ -320,6 +320,38 @@ print(pairs)  # => [[2, 1], [3, 2], [1, 3]]
 ```
 
 ```python
+nums = [3, 1, 4, 1, 5]
+
+# index() returns the position of the first match, in O(n)
+print(nums.index(1))  # => 1
+# index(x, start) searches from start onward
+print(nums.index(1, 2))  # => 3
+
+# CAREFUL: index() raises ValueError when x is missing; check with in first
+# nums.index(9)  # ValueError: 9 is not in list
+print(nums.index(9) if 9 in nums else -1)  # => -1
+
+# Lists have no rindex: search the reversed list for the last match
+print(len(nums) - 1 - nums[::-1].index(1))  # => 3
+
+# First index that meets a condition: next() with a default
+print(next((i for i, n in enumerate(nums) if n > 3), -1))  # => 2
+```
+
+```python
+import bisect
+
+# On a SORTED list, bisect finds an index by binary search in O(log n)
+nums = [1, 3, 3, 5]
+# bisect_left: first index with nums[i] >= x; bisect_right: first with nums[i] > x
+print(bisect.bisect_left(nums, 3), bisect.bisect_right(nums, 3))  # => 1 3
+
+# A missing value gives its insertion point; check the element to test membership
+i = bisect.bisect_left(nums, 4)
+print(i, i < len(nums) and nums[i] == 4)  # => 3 False
+```
+
+```python
 # List comprehensions
 print([i * i for i in range(5)])  # => [0, 1, 4, 9, 16]
 print([i for i in range(10) if i % 2 == 0])  # => [0, 2, 4, 6, 8]
@@ -372,6 +404,11 @@ print("-".join(words))  # => the-quick-brown-fox
 
 # Comparison is lexicographic
 print("apple" < "banana")  # => True
+
+# find() returns the first index of a substring, or -1; rfind() searches from the end
+print("hello".find("l"), "hello".rfind("l"), "hello".find("z"))  # => 2 3 -1
+# CAREFUL: str.index() is find() that raises ValueError instead of returning -1
+# "hello".index("z")  # ValueError: substring not found
 
 print("a1".isalnum(), "7".isdigit(), "x".isalpha())  # => True True True
 print("Hello".lower(), "hello"[::-1])  # => hello olleh

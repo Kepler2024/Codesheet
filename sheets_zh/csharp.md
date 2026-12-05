@@ -342,6 +342,19 @@ Console.WriteLine(string.Join(" ", list.GetRange(1, 2))); // => 2 3
 
 // Contains 和 IndexOf 均为 O(n) 线性扫描；快速查找请使用 HashSet
 Console.WriteLine($"{list.Contains(2)} {list.IndexOf(2)}"); // => True 1
+
+// 值不存在时 IndexOf 与 LastIndexOf 返回 -1；FindIndex 按条件查找
+// （数组使用静态方法 Array.IndexOf、Array.LastIndexOf 与 Array.FindIndex）
+List<int> dup = [3, 1, 4, 1];
+Console.WriteLine($"{dup.IndexOf(1)} {dup.LastIndexOf(1)} {dup.IndexOf(9)} {dup.FindIndex(x => x > 3)}"); // => 1 3 -1 2
+
+// 对于「已排序」的列表，BinarySearch 找到时返回索引，否则返回插入位置的按位取反（~）；
+// 数组的 Array.BinarySearch 用法相同
+List<int> sorted = [1, 3, 3, 5];
+Console.WriteLine($"{sorted.BinarySearch(5)} {sorted.BinarySearch(4)} {~sorted.BinarySearch(4)}"); // => 3 -4 3
+
+// 注意：存在重复元素时，返回的是任意一个匹配位置，不一定是第一个
+Console.WriteLine(new List<int> { 3, 3, 3, 3 }.BinarySearch(3)); // => 1
 ```
 
 ```csharp
@@ -500,7 +513,8 @@ char[] letters = "hello".ToCharArray();
 Array.Reverse(letters);
 Console.WriteLine(new string(letters)); // => olleh
 
-Console.WriteLine($"{"hello".Contains("ell")} {"hello".IndexOf('l')}"); // => True 2
+// 找不到时 IndexOf 与 LastIndexOf 返回 -1；IndexOf(x, start) 从 start 位置开始查找
+Console.WriteLine($"{"hello".Contains("ell")} {"hello".IndexOf('l')} {"hello".LastIndexOf('l')} {"hello".IndexOf('l', 3)} {"hello".IndexOf("z")}"); // => True 2 3 3 -1
 Console.WriteLine($"{"Hi".ToLower()} {"  x ".Trim()} {new string('a', 3)}"); // => hi x aaa
 ```
 

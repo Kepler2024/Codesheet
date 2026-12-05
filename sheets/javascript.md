@@ -300,7 +300,14 @@ const [first, second, ...rest] = nums;
 console.log(first, second, rest); // => 1 2 [ 3, 4 ]
 
 // includes and indexOf are O(n); use a Set for fast lookups
-console.log(nums.includes(3), nums.indexOf(3)); // => true 2
+// indexOf and lastIndexOf return -1 when the value is missing
+console.log(nums.includes(3), nums.indexOf(3), nums.indexOf(9)); // => true 2 -1
+console.log([3, 1, 4, 1].lastIndexOf(1)); // => 3
+// findIndex and findLastIndex take a condition
+console.log(nums.findIndex((x) => x % 2 === 0), nums.findLastIndex((x) => x % 2 === 0)); // => 1 3
+// CAREFUL: indexOf compares with ===, so it never finds NaN; includes does
+console.log([NaN].indexOf(NaN), [NaN].includes(NaN)); // => -1 true
+// There's no built-in binary search: write the usual lo/hi loop
 
 // map, filter and reduce return new values
 console.log(nums.map((x) => x * 2)); // => [ 2, 4, 6, 8 ]
@@ -435,7 +442,10 @@ console.log("apple" < "banana", "a" === "a"); // => true true
 // There's no reverse for strings: spread into an array first
 console.log([..."hello"].reverse().join("")); // => olleh
 
-console.log("hello".includes("ell"), "hello".indexOf("l")); // => true 2
+// indexOf and lastIndexOf return -1 when missing; indexOf(x, from) starts at from
+console.log("hello".includes("ell"), "hello".indexOf("l"), "hello".lastIndexOf("l"), "hello".indexOf("z")); // => true 2 3 -1
+// search takes a regex and returns the index of the first match
+console.log("ab12".search(/\d/)); // => 2
 console.log("Hi".toLowerCase(), "ab".repeat(3), "  x ".trim()); // => hi ababab x
 console.log(/^\d+$/.test("123"), /[a-z]/i.test("Q")); // => true true
 ```

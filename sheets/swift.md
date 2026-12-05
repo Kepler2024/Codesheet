@@ -315,6 +315,13 @@ print(part, part.startIndex, Array(part)[0]) // => [2, 3] 1 2
 // contains and firstIndex are O(n); use a Set for fast lookups
 print(nums.contains(3), nums.firstIndex(of: 3)!) // => true 2
 
+// firstIndex and lastIndex return an optional Int, nil when the value is missing
+let dup = [3, 1, 4, 1]
+print(dup.firstIndex(of: 1)!, dup.lastIndex(of: 1)!, dup.firstIndex(of: 9) ?? -1) // => 1 3 -1
+// firstIndex(where:) takes a condition
+print(dup.firstIndex { $0 > 3 }!) // => 2
+// There's no binary search in the standard library: write the usual lo/hi loop
+
 // map, filter and reduce return new values
 print(nums.map { $0 * 2 }, nums.filter { $0 % 2 == 0 }, nums.reduce(0, +)) // => [2, 4, 6, 8] [2, 4] 10
 
@@ -439,6 +446,15 @@ print(words.joined(separator: "-")) // => the-quick-brown-fox
 
 // Comparison with == and < is lexicographic
 print("apple" < "banana", "a" == "a") // => true true
+
+// Searching a String gives a String.Index; search the [Character] array for an Int
+let hello = Array("hello")
+print(hello.firstIndex(of: "l")!, hello.lastIndex(of: "l")!) // => 2 3
+// firstRange(of:) finds a substring; distance(from:to:) turns its start into an Int
+let h = "hello"
+if let r = h.firstRange(of: "lo") {
+    print(h.distance(from: h.startIndex, to: r.lowerBound)) // => 3
+}
 
 print(String(s.reversed()), s.contains("bc"), s.count) // => cba true 3
 print(c.isLetter, Character("7").isNumber, s.uppercased()) // => true true ABC

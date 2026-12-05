@@ -482,6 +482,29 @@ System.out.println(Arrays.deepToString(pairs)); // => [[2, 1], [3, 2], [1, 3]]
 
 ```java
 import java.util.*;
+import java.util.stream.IntStream;
+
+// indexOf and lastIndexOf are O(n) and return -1 when the value is missing
+List<Integer> list = List.of(3, 1, 4, 1, 5);
+System.out.println(list.indexOf(1) + " " + list.lastIndexOf(1) + " " + list.indexOf(9)); // => 1 3 -1
+
+// int[] has no indexOf: loop, or stream the indexes to find the first that meets a condition
+int[] nums = {3, 1, 4, 1, 5};
+System.out.println(IntStream.range(0, nums.length).filter(i -> nums[i] > 3).findFirst().orElse(-1)); // => 2
+
+// CAREFUL: Arrays.asList(int[]) is a List<int[]> with one element, so indexOf finds nothing
+System.out.println(Arrays.asList(nums).indexOf(4)); // => -1
+
+// On a SORTED array, binarySearch returns the index if found, else -(insertion point) - 1
+int[] sorted = {1, 3, 3, 5};
+System.out.println(Arrays.binarySearch(sorted, 5) + " " + Arrays.binarySearch(sorted, 4)); // => 3 -4
+
+// CAREFUL: with duplicates it returns any match, not necessarily the first
+System.out.println(Arrays.binarySearch(new int[] {3, 3, 3, 3}, 3)); // => 1
+```
+
+```java
+import java.util.*;
 
 // 2-D array with 3 rows and 4 columns, filled with 0
 int[][] grid = new int[3][4];
@@ -521,6 +544,11 @@ String s = "abc";
 System.out.println(s.charAt(0)); // => a
 System.out.println(s.substring(1) + " " + s.substring(0, 2)); // => bc ab
 System.out.println(s.length() + " " + s.indexOf('c') + " " + s.contains("bc")); // => 3 2 true
+
+// indexOf and lastIndexOf take a char or a string and return -1 when it's missing;
+// indexOf(x, from) starts the search at from
+String h = "hello";
+System.out.println(h.indexOf("l") + " " + h.lastIndexOf('l') + " " + h.indexOf('l', 3) + " " + h.indexOf("z")); // => 2 3 3 -1
 
 // CAREFUL: strings are immutable; methods like toUpperCase return a new string
 // s.charAt(0) = 'A';  // compile error

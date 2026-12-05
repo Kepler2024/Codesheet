@@ -482,6 +482,29 @@ System.out.println(Arrays.deepToString(pairs)); // => [[2, 1], [3, 2], [1, 3]]
 
 ```java
 import java.util.*;
+import java.util.stream.IntStream;
+
+// indexOf 与 lastIndexOf 为 O(n) 线性扫描；值不存在时返回 -1
+List<Integer> list = List.of(3, 1, 4, 1, 5);
+System.out.println(list.indexOf(1) + " " + list.lastIndexOf(1) + " " + list.indexOf(9)); // => 1 3 -1
+
+// int[] 没有 indexOf：用循环，或对索引做流式处理来查找第一个满足条件的位置
+int[] nums = {3, 1, 4, 1, 5};
+System.out.println(IntStream.range(0, nums.length).filter(i -> nums[i] > 3).findFirst().orElse(-1)); // => 2
+
+// 注意：Arrays.asList(int[]) 得到的是只含一个元素的 List<int[]>，indexOf 什么也找不到
+System.out.println(Arrays.asList(nums).indexOf(4)); // => -1
+
+// 对于「已排序」的数组，binarySearch 找到时返回索引，否则返回 -(插入位置) - 1
+int[] sorted = {1, 3, 3, 5};
+System.out.println(Arrays.binarySearch(sorted, 5) + " " + Arrays.binarySearch(sorted, 4)); // => 3 -4
+
+// 注意：存在重复元素时，返回的是任意一个匹配位置，不一定是第一个
+System.out.println(Arrays.binarySearch(new int[] {3, 3, 3, 3}, 3)); // => 1
+```
+
+```java
+import java.util.*;
 
 // 3 行 4 列的二维数组，初始全为 0
 int[][] grid = new int[3][4];
@@ -521,6 +544,11 @@ String s = "abc";
 System.out.println(s.charAt(0)); // => a
 System.out.println(s.substring(1) + " " + s.substring(0, 2)); // => bc ab
 System.out.println(s.length() + " " + s.indexOf('c') + " " + s.contains("bc")); // => 3 2 true
+
+// indexOf 与 lastIndexOf 可查找字符或字符串，找不到时返回 -1；
+// indexOf(x, from) 从 from 位置开始查找
+String h = "hello";
+System.out.println(h.indexOf("l") + " " + h.lastIndexOf('l') + " " + h.indexOf('l', 3) + " " + h.indexOf("z")); // => 2 3 3 -1
 
 // 注意：Java 字符串是不可变的；诸如 toUpperCase 等方法均返回新字符串
 // s.charAt(0) = 'A';  // 编译错误
