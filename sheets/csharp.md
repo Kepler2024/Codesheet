@@ -342,6 +342,19 @@ Console.WriteLine(string.Join(" ", list.GetRange(1, 2))); // => 2 3
 
 // Contains and IndexOf are O(n); use a HashSet for fast lookups
 Console.WriteLine($"{list.Contains(2)} {list.IndexOf(2)}"); // => True 1
+
+// IndexOf and LastIndexOf return -1 when missing; FindIndex takes a condition
+// (arrays use the static Array.IndexOf, Array.LastIndexOf and Array.FindIndex)
+List<int> dup = [3, 1, 4, 1];
+Console.WriteLine($"{dup.IndexOf(1)} {dup.LastIndexOf(1)} {dup.IndexOf(9)} {dup.FindIndex(x => x > 3)}"); // => 1 3 -1 2
+
+// On a SORTED list, BinarySearch returns the index if found, else the complement (~)
+// of the insertion point; Array.BinarySearch works the same on arrays
+List<int> sorted = [1, 3, 3, 5];
+Console.WriteLine($"{sorted.BinarySearch(5)} {sorted.BinarySearch(4)} {~sorted.BinarySearch(4)}"); // => 3 -4 3
+
+// CAREFUL: with duplicates it returns any match, not necessarily the first
+Console.WriteLine(new List<int> { 3, 3, 3, 3 }.BinarySearch(3)); // => 1
 ```
 
 ```csharp
@@ -500,7 +513,8 @@ char[] letters = "hello".ToCharArray();
 Array.Reverse(letters);
 Console.WriteLine(new string(letters)); // => olleh
 
-Console.WriteLine($"{"hello".Contains("ell")} {"hello".IndexOf('l')}"); // => True 2
+// IndexOf and LastIndexOf return -1 when missing; IndexOf(x, start) starts at start
+Console.WriteLine($"{"hello".Contains("ell")} {"hello".IndexOf('l')} {"hello".LastIndexOf('l')} {"hello".IndexOf('l', 3)} {"hello".IndexOf("z")}"); // => True 2 3 3 -1
 Console.WriteLine($"{"Hi".ToLower()} {"  x ".Trim()} {new string('a', 3)}"); // => hi x aaa
 ```
 

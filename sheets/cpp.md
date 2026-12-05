@@ -368,8 +368,21 @@ vector<int> part(nums.begin() + 1, nums.begin() + 3);
 for (int x : part) cout << x << " ";
 cout << endl; // => 2 3
 
-// find returns an iterator; compare it with end() to test membership (O(n))
-cout << (find(nums.begin(), nums.end(), 3) != nums.end()) << endl; // => 1
+// find returns an iterator (end() when missing, O(n)); subtract begin() for the index
+auto it = find(nums.begin(), nums.end(), 3);
+cout << (it != nums.end()) << " " << it - nums.begin() << endl; // => 1 2
+
+// find_if takes a condition; find_last (C++23) returns a range that starts at the last match
+cout << ranges::find_if(nums, [](int x) { return x > 1; }) - nums.begin() << endl; // => 1
+vector<int> dup = {3, 1, 4, 1};
+cout << ranges::find_last(dup, 1).begin() - dup.begin() << endl; // => 3
+
+// On a SORTED range, lower_bound is the first element >= x and upper_bound the first > x
+// (O(log n)); a missing x gives its insertion point
+vector<int> sorted = {1, 3, 3, 5};
+cout << ranges::lower_bound(sorted, 3) - sorted.begin() << " "
+     << ranges::upper_bound(sorted, 3) - sorted.begin() << " "
+     << ranges::lower_bound(sorted, 4) - sorted.begin() << endl; // => 1 3 3
 
 // The ranges versions (C++20) take the whole container
 cout << ranges::count(nums, 2) << " " << ranges::max(nums) << endl; // => 1 4
@@ -528,6 +541,10 @@ cout << '7' - '0' << " " << 'c' - 'a' << endl; // => 7 2
 
 // find returns string::npos when the substring is missing
 cout << s.find("c") << " " << (s.find("z") == string::npos) << endl; // => 2 1
+
+// rfind searches from the end; find(x, pos) starts at pos
+string h = "hello";
+cout << h.find('l') << " " << h.rfind('l') << " " << h.find('l', 3) << endl; // => 2 3 3
 
 // Comparison with ==, < and so on is lexicographic
 cout << (string("apple") < "banana") << endl; // => 1

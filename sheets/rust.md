@@ -390,6 +390,16 @@ println!("{:?} {:?} {:?}", &nums[1..3], &nums[..2], &nums[2..]); // => [2, 3] [1
 
 // contains and position are O(n); use a HashSet for fast lookups
 println!("{} {:?}", nums.contains(&3), nums.iter().position(|&x| x == 3)); // => true Some(2)
+
+// position takes a condition and returns None when nothing matches; rposition searches from the end
+let dup = [3, 1, 4, 1];
+println!("{:?} {:?}", dup.iter().rposition(|&x| x == 1), dup.iter().position(|&x| x > 9)); // => Some(3) None
+
+// On a SORTED slice, binary_search gives Ok(index) if found, else Err(insertion point)
+let sorted = [1, 3, 3, 5];
+println!("{:?} {:?}", sorted.binary_search(&5), sorted.binary_search(&4)); // => Ok(3) Err(3)
+// partition_point gives the first index where the condition turns false (bisect_left in Python)
+println!("{}", sorted.partition_point(|&x| x < 3)); // => 1
 println!("{} {:?}", nums.iter().sum::<i32>(), nums.iter().max()); // => 10 Some(4)
 
 // map and filter are iterator adapters; collect builds the result
@@ -551,7 +561,10 @@ println!("{label}"); // => 1-2
 
 let s = "hello";
 let reversed: String = s.chars().rev().collect();
-println!("{} {} {:?}", reversed, s.contains("ell"), s.find('l')); // => olleh true Some(2)
+println!("{} {}", reversed, s.contains("ell")); // => olleh true
+
+// find and rfind return a byte index as Option<usize>; they take a char, a &str or a closure
+println!("{:?} {:?} {:?}", s.find("l"), s.rfind('l'), s.find(|c: char| c.is_ascii_digit())); // => Some(2) Some(3) None
 println!("{} {}", s.to_uppercase(), 'x'.is_alphabetic()); // => HELLO true
 ```
 

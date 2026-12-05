@@ -368,8 +368,21 @@ vector<int> part(nums.begin() + 1, nums.begin() + 3);
 for (int x : part) cout << x << " ";
 cout << endl; // => 2 3
 
-// find 返回迭代器；通过与 end() 比较判断元素是否存在（O(n)）
-cout << (find(nums.begin(), nums.end(), 3) != nums.end()) << endl; // => 1
+// find 返回迭代器（找不到时为 end()，O(n)）；减去 begin() 即得到索引
+auto it = find(nums.begin(), nums.end(), 3);
+cout << (it != nums.end()) << " " << it - nums.begin() << endl; // => 1 2
+
+// find_if 按条件查找；find_last（C++23）返回从最后一个匹配项开始的子范围
+cout << ranges::find_if(nums, [](int x) { return x > 1; }) - nums.begin() << endl; // => 1
+vector<int> dup = {3, 1, 4, 1};
+cout << ranges::find_last(dup, 1).begin() - dup.begin() << endl; // => 3
+
+// 对于「已排序」的范围，lower_bound 指向首个 >= x 的元素，upper_bound 指向首个 > x 的元素
+// （O(log n)）；x 不存在时得到的是其插入位置
+vector<int> sorted = {1, 3, 3, 5};
+cout << ranges::lower_bound(sorted, 3) - sorted.begin() << " "
+     << ranges::upper_bound(sorted, 3) - sorted.begin() << " "
+     << ranges::lower_bound(sorted, 4) - sorted.begin() << endl; // => 1 3 3
 
 // ranges 算法（C++20）可直接接收整个容器对象
 cout << ranges::count(nums, 2) << " " << ranges::max(nums) << endl; // => 1 4
@@ -528,6 +541,10 @@ cout << '7' - '0' << " " << 'c' - 'a' << endl; // => 7 2
 
 // find 查找子串失败时返回 string::npos
 cout << s.find("c") << " " << (s.find("z") == string::npos) << endl; // => 2 1
+
+// rfind 从末尾开始查找；find(x, pos) 从 pos 位置开始查找
+string h = "hello";
+cout << h.find('l') << " " << h.rfind('l') << " " << h.find('l', 3) << endl; // => 2 3 3
 
 // 使用 ==、< 等运算符直接按字典序比较字符串
 cout << (string("apple") < "banana") << endl; // => 1

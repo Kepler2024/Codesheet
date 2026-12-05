@@ -320,6 +320,38 @@ print(pairs)  # => [[2, 1], [3, 2], [1, 3]]
 ```
 
 ```python
+nums = [3, 1, 4, 1, 5]
+
+# index() 返回第一个匹配项的位置，时间复杂度 O(n)
+print(nums.index(1))  # => 1
+# index(x, start) 从 start 位置开始向后查找
+print(nums.index(1, 2))  # => 3
+
+# CAREFUL: 找不到 x 时 index() 会抛出 ValueError；可先用 in 判断
+# nums.index(9)  # ValueError: 9 is not in list
+print(nums.index(9) if 9 in nums else -1)  # => -1
+
+# 列表没有 rindex：在反转后的列表中查找，即可得到最后一个匹配项的位置
+print(len(nums) - 1 - nums[::-1].index(1))  # => 3
+
+# 查找第一个满足条件的索引：使用带默认值的 next()
+print(next((i for i, n in enumerate(nums) if n > 3), -1))  # => 2
+```
+
+```python
+import bisect
+
+# 对于「已排序」的列表，bisect 用二分查找在 O(log n) 内求出索引
+nums = [1, 3, 3, 5]
+# bisect_left：首个满足 nums[i] >= x 的索引；bisect_right：首个满足 nums[i] > x 的索引
+print(bisect.bisect_left(nums, 3), bisect.bisect_right(nums, 3))  # => 1 3
+
+# 值不存在时返回其插入位置；需再检查该位置的元素才能判断是否存在
+i = bisect.bisect_left(nums, 4)
+print(i, i < len(nums) and nums[i] == 4)  # => 3 False
+```
+
+```python
 # 列表推导式
 print([i * i for i in range(5)])  # => [0, 1, 4, 9, 16]
 print([i for i in range(10) if i % 2 == 0])  # => [0, 2, 4, 6, 8]
@@ -372,6 +404,11 @@ print("-".join(words))  # => the-quick-brown-fox
 
 # 字符串大小比较按字典序逐字符对比
 print("apple" < "banana")  # => True
+
+# find() 返回子串首次出现的索引，找不到时返回 -1；rfind() 从末尾开始查找
+print("hello".find("l"), "hello".rfind("l"), "hello".find("z"))  # => 2 3 -1
+# CAREFUL: str.index() 与 find() 用法相同，但找不到时抛出 ValueError 而非返回 -1
+# "hello".index("z")  # ValueError: substring not found
 
 print("a1".isalnum(), "7".isdigit(), "x".isalpha())  # => True True True
 print("Hello".lower(), "hello"[::-1])  # => hello olleh

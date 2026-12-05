@@ -315,6 +315,13 @@ print(part, part.startIndex, Array(part)[0]) // => [2, 3] 1 2
 // contains 与 firstIndex 为 O(n) 线性扫描；快速查找请使用 Set
 print(nums.contains(3), nums.firstIndex(of: 3)!) // => true 2
 
+// firstIndex 与 lastIndex 返回可选的 Int，值不存在时为 nil
+let dup = [3, 1, 4, 1]
+print(dup.firstIndex(of: 1)!, dup.lastIndex(of: 1)!, dup.firstIndex(of: 9) ?? -1) // => 1 3 -1
+// firstIndex(where:) 按条件查找
+print(dup.firstIndex { $0 > 3 }!) // => 2
+// 标准库没有二分查找：需自己手写常见的 lo/hi 循环
+
 // map、filter 和 reduce 均返回全新值
 print(nums.map { $0 * 2 }, nums.filter { $0 % 2 == 0 }, nums.reduce(0, +)) // => [2, 4, 6, 8] [2, 4] 10
 
@@ -439,6 +446,15 @@ print(words.joined(separator: "-")) // => the-quick-brown-fox
 
 // == 和 < 直接按字典序比较字符串
 print("apple" < "banana", "a" == "a") // => true true
+
+// 在 String 中查找得到的是 String.Index；要得到 Int，就在 [Character] 数组中查找
+let hello = Array("hello")
+print(hello.firstIndex(of: "l")!, hello.lastIndex(of: "l")!) // => 2 3
+// firstRange(of:) 查找子串；distance(from:to:) 把其起点转换为 Int
+let h = "hello"
+if let r = h.firstRange(of: "lo") {
+    print(h.distance(from: h.startIndex, to: r.lowerBound)) // => 3
+}
 
 print(String(s.reversed()), s.contains("bc"), s.count) // => cba true 3
 print(c.isLetter, Character("7").isNumber, s.uppercased()) // => true true ABC

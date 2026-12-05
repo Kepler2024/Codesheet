@@ -362,8 +362,9 @@ fmt.Println(arr) // => [1 7 2 3 4]
 arr = slices.Delete(arr, 0, 1)
 fmt.Println(arr) // => [7 2 3 4]
 
-// Linear search and max
-fmt.Println(slices.Contains(arr, 3), slices.Index(arr, 3), slices.Max(arr)) // => true 2 7
+// Linear search: Index returns -1 when the value is missing; IndexFunc takes a condition
+fmt.Println(slices.Contains(arr, 3), slices.Index(arr, 3), slices.Index(arr, 9)) // => true 2 -1
+fmt.Println(slices.IndexFunc(arr, func(x int) bool { return x%2 == 0 }), slices.Max(arr)) // => 1 7
 ```
 
 ```go
@@ -443,6 +444,11 @@ fmt.Println(pairs) // => [[2 1] [3 2] [1 3]]
 // Older code uses sort.Slice, whose function is "less", given two indexes
 sort.Slice(pairs, func(i, j int) bool { return pairs[i][0] < pairs[j][0] })
 fmt.Println(pairs) // => [[1 3] [2 1] [3 2]]
+
+// On a SORTED slice, BinarySearch returns the first index with s[i] >= x and whether x is there
+asc := []int{1, 3, 3, 5}
+fmt.Println(slices.BinarySearch(asc, 3)) // => 1 true
+fmt.Println(slices.BinarySearch(asc, 4)) // => 3 false
 ```
 
 ```go
@@ -544,7 +550,10 @@ fmt.Println(strings.Join(words, "-")) // => the-quick-brown-fox
 // Comparison is lexicographic, with ordinary operators
 fmt.Println("apple" < "banana", "go" == "go") // => true true
 
-fmt.Println(strings.Contains("hello", "ell"), strings.Index("hello", "l")) // => true 2
+// Index and LastIndex return -1 when the substring is missing
+fmt.Println(strings.Contains("hello", "ell"), strings.Index("hello", "l"), strings.LastIndex("hello", "l"), strings.Index("hello", "z")) // => true 2 3 -1
+// CAREFUL: the index counts bytes, so the two-byte é shifts it
+fmt.Println(strings.Index("héllo", "l")) // => 3
 fmt.Println(strings.ToUpper("go"), strings.Repeat("ab", 3)) // => GO ababab
 fmt.Println(unicode.IsDigit('7'), unicode.IsLetter('x')) // => true true
 ```
