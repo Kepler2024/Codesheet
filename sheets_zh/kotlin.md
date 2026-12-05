@@ -332,6 +332,14 @@ println("$first $second") // => 1 2
 // in（contains）与 indexOf 为 O(n) 线性扫描；快速查找请使用 Set
 println("${3 in nums} ${nums.indexOf(3)} ${nums.sum()} ${nums.max()}") // => true 2 10 4
 
+// 值不存在时 indexOf 与 lastIndexOf 返回 -1；indexOfFirst 与 indexOfLast 按条件查找
+val dup = listOf(3, 1, 4, 1)
+println("${dup.indexOf(1)} ${dup.lastIndexOf(1)} ${dup.indexOf(9)} ${dup.indexOfFirst { it > 3 }}") // => 1 3 -1 2
+
+// 对于「已排序」的列表，binarySearch 找到时返回索引，否则返回 -(插入位置) - 1
+val sorted = listOf(1, 3, 3, 5)
+println("${sorted.binarySearch(5)} ${sorted.binarySearch(4)}") // => 3 -4
+
 // map 与 filter 均返回全新列表
 println(nums.map { it * 2 }) // => [2, 4, 6, 8]
 println(nums.filter { it % 2 == 0 }) // => [2, 4]
@@ -492,7 +500,11 @@ println(words.joinToString("-")) // => the-quick-brown-fox
 // == 比较内容；< 和 > 直接按字典序比较字符串
 println("${"apple" < "banana"} ${"a" == "a"}") // => true true
 
-println("${"hello".reversed()} ${"hello".contains("ell")} ${"hello".indexOf('l')}") // => olleh true 2
+println("${"hello".reversed()} ${"hello".contains("ell")}") // => olleh true
+
+// indexOf 与 lastIndexOf 可查找字符或字符串，找不到时返回 -1；
+// indexOf(x, startIndex) 从 startIndex 开始查找
+println("${"hello".indexOf('l')} ${"hello".lastIndexOf("l")} ${"hello".indexOf('l', 3)} ${"hello".indexOf("z")}") // => 2 3 3 -1
 println("${'7'.isDigit()} ${'x'.isLetter()} ${"Hi".lowercase()} ${"ab".repeat(2)}") // => true true hi abab
 ```
 
@@ -712,7 +724,7 @@ fun main() {
     println(multiply(3, 4)) // => 12
     println(square(5)) // => 25
     println(greet("Ann")) // => Hello, Ann!
-    println(greet("Ann", greeting: "Hi")) // => Hi, Ann!
+    println(greet("Ann", greeting = "Hi")) // => Hi, Ann!
     println(sum(1, 2, 3)) // => 6
 
     // Lambda 表达式为 { 参数 -> 函数体 }；单个参数可隐式简写为 it
