@@ -621,26 +621,54 @@ def outer(a, b):
 
 print(outer("a", "b"))  # => abc
 
-# 原地修改外层对象（如列表 append）无需声明；但若要重新给外层变量赋值，必须使用 nonlocal
-def double_and_sum(nums):
-    total = 0
-
-    def helper():
-        nonlocal total
-        for i in range(len(nums)):
-            nums[i] *= 2
-        # CAREFUL: 若不用 nonlocal，此赋值将在内层函数中创建一个同名局部变量
-        total = sum(nums)
-
-    helper()
-    return total
-
-nums = [1, 2]
-print(double_and_sum(nums))  # => 6
-print(nums)  # => [2, 4]
-
 # CAREFUL: Python 默认递归深度约为 1000；
 # 可通过 sys.setrecursionlimit() 调高上限，或改用显式栈改写为迭代实现
+```
+
+```python
+# 在函数内给某个名字赋值，会让它成为该函数的局部变量。要重新给外层函数的变量赋值
+# （例如 DFS 辅助函数更新计数器或最优答案），需用 nonlocal 声明
+def count_down(n):
+    steps = 0
+
+    def dfs(k):
+        # CAREFUL: 若没有这一行，steps += 1 会让 steps 成为 dfs 的局部变量，
+        # 读取它时抛出 UnboundLocalError
+        nonlocal steps
+        if k > 0:
+            steps += 1
+            dfs(k - 1)
+
+    dfs(n)
+    return steps
+
+print(count_down(3))  # => 3
+
+# 要重新给模块级变量赋值，需用 global 声明
+calls = 0
+
+def tick():
+    # CAREFUL: 这里写 nonlocal calls 会报 SyntaxError；nonlocal 找不到模块级变量
+    global calls
+    calls += 1
+
+tick()
+tick()
+print(calls)  # => 2
+
+# CAREFUL: LeetCode 在同一个进程中运行所有测试用例，全局变量会保留上一个用例的值；
+# 应在方法内部重置，或改用 nonlocal
+
+# 只有重新赋值才需要声明；原地修改外层的列表或字典则不需要
+seen = []
+
+def visit(x):
+    seen.append(x)
+
+visit(1)
+print(seen)  # => [1]
+
+# 在 LeetCode 的 Solution 方法中，也可以用实例属性（self.ans）代替 nonlocal
 ```
 
 ```python

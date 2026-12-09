@@ -924,6 +924,15 @@ add(3)
 add(4)
 fmt.Println(total) // => 7
 
+// CAREFUL: = assigns the outer variable, but := inside the closure (or any block)
+// declares a new one that hides it, so the outer one never changes
+count := 0
+inc := func() int {
+	count := count + 1
+	return count
+}
+fmt.Println(inc(), count) // => 1 0
+
 // CAREFUL: a recursive closure (a DFS helper, say) must be declared first:
 // with fib := func... the name doesn't exist yet inside the body
 var fib func(n int) int
