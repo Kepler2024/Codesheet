@@ -621,26 +621,54 @@ def outer(a, b):
 
 print(outer("a", "b"))  # => abc
 
-# Mutating an outer object just works; reassigning an outer variable needs nonlocal
-def double_and_sum(nums):
-    total = 0
-
-    def helper():
-        nonlocal total
-        for i in range(len(nums)):
-            nums[i] *= 2
-        # CAREFUL: without nonlocal this would create a new local variable
-        total = sum(nums)
-
-    helper()
-    return total
-
-nums = [1, 2]
-print(double_and_sum(nums))  # => 6
-print(nums)  # => [2, 4]
-
 # CAREFUL: recursion depth is limited (about 1000 by default);
 # raise it with sys.setrecursionlimit() or use an explicit stack
+```
+
+```python
+# Assigning to a name makes it local to the function. To reassign the enclosing
+# function's variable (say, a DFS helper's counter or best answer), declare it nonlocal
+def count_down(n):
+    steps = 0
+
+    def dfs(k):
+        # CAREFUL: without this line, steps += 1 makes steps local to dfs,
+        # and reading it raises UnboundLocalError
+        nonlocal steps
+        if k > 0:
+            steps += 1
+            dfs(k - 1)
+
+    dfs(n)
+    return steps
+
+print(count_down(3))  # => 3
+
+# To reassign a module-level variable, declare it global
+calls = 0
+
+def tick():
+    # CAREFUL: nonlocal calls would be a SyntaxError; nonlocal never reaches module level
+    global calls
+    calls += 1
+
+tick()
+tick()
+print(calls)  # => 2
+
+# CAREFUL: LeetCode runs all test cases in one process, so a global keeps the
+# previous case's value; reset it inside the method, or prefer nonlocal
+
+# Only reassigning needs a declaration; mutating an outer list or dict doesn't
+seen = []
+
+def visit(x):
+    seen.append(x)
+
+visit(1)
+print(seen)  # => [1]
+
+# In a LeetCode Solution method, an attribute (self.ans) also works instead of nonlocal
 ```
 
 ```python

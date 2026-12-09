@@ -940,10 +940,42 @@ auto addBase = [=](int n) { return n + base; };
 base = 100;
 cout << addBase(5) << endl; // => 15
 
+// Or name each capture: [&total, base] takes total by reference and base by copy
+// CAREFUL: a copied capture is read-only; mutable lets the lambda change its own copy
+// [base]() { base++; };  // compile error: increment of read-only variable 'base'
+int calls = 0;
+auto tick = [calls]() mutable { return ++calls; };
+tick();
+// The copy persists between calls, but the outer variable never changes
+cout << tick() << " " << calls << endl; // => 2 0
+
 // CAREFUL: a lambda can't call itself by name. Store it in a std::function
 // (as here), or use C++23's "this auto self" parameter.
 function<int(int)> fib = [&](int n) { return n < 2 ? n : fib(n - 1) + fib(n - 2); };
 cout << fib(10) << endl; // => 55
+```
+
+```cpp
+#include <iostream>
+using namespace std;
+
+// A global variable can be read and changed in any function, with no declaration
+int calls = 0;
+
+void tick() {
+    calls++;
+}
+
+int main() {
+    tick();
+    tick();
+    // A local with the same name hides the global; ::calls still reaches it
+    int calls = 100;
+    cout << calls << " " << ::calls << endl; // => 100 2
+
+    // CAREFUL: LeetCode runs all test cases in one process, so a global keeps the
+    // previous case's value; reset it inside the method, or use a member variable
+}
 ```
 
 ```cpp

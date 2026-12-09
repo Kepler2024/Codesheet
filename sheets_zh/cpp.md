@@ -940,10 +940,42 @@ auto addBase = [=](int n) { return n + base; };
 base = 100;
 cout << addBase(5) << endl; // => 15
 
+// 也可以逐个列出捕获：[&total, base] 按引用捕获 total，按值捕获 base
+// 注意：按值捕获的副本是只读的；加上 mutable 后 Lambda 才能修改它自己的副本
+// [base]() { base++; };  // 编译错误：对只读变量 'base' 进行自增操作
+int calls = 0;
+auto tick = [calls]() mutable { return ++calls; };
+tick();
+// 副本在多次调用之间保留，但外部原变量始终不变
+cout << tick() << " " << calls << endl; // => 2 0
+
 // 注意：Lambda 无法直接通过 auto 变量名递归调用自身。
 // 可将其保存在 std::function 中（如下所示），或使用 C++23 的 "this auto self" 语法。
 function<int(int)> fib = [&](int n) { return n < 2 ? n : fib(n - 1) + fib(n - 2); };
 cout << fib(10) << endl; // => 55
+```
+
+```cpp
+#include <iostream>
+using namespace std;
+
+// 全局变量无需任何声明，即可在任意函数中读取和修改
+int calls = 0;
+
+void tick() {
+    calls++;
+}
+
+int main() {
+    tick();
+    tick();
+    // 同名局部变量会遮蔽全局变量；用 ::calls 仍可访问全局变量
+    int calls = 100;
+    cout << calls << " " << ::calls << endl; // => 100 2
+
+    // 注意：LeetCode 在同一个进程中运行所有测试用例，全局变量会保留上一个用例的值；
+    // 应在方法内部重置，或改用成员变量
+}
 ```
 
 ```cpp

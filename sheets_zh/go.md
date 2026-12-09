@@ -923,6 +923,15 @@ add(3)
 add(4)
 fmt.Println(total) // => 7
 
+// 注意：= 给外层变量赋值，而闭包（或任何代码块）中的 := 会声明一个同名新变量
+// 并遮蔽外层变量，因此外层变量始终不变
+count := 0
+inc := func() int {
+	count := count + 1
+	return count
+}
+fmt.Println(inc(), count) // => 1 0
+
 // 注意：递归闭包（如 DFS 辅助函数）必须先显式声明变量类型：
 // 若写为 fib := func... 则函数体内部尚无法解析自身标识符
 var fib func(n int) int
